@@ -61,23 +61,28 @@ function slotStyle(index: number) {
 
 <style lang="scss" scoped>
 .tarot-fan {
-  --card-w: 120%;
-  --row-step: clamp(45px, 10.7vw, 55px);
+  /* --card-w: 100% keeps every card inside its own column cell.
+     --row-step must be >= computed card height (col_width × 184/120)
+     so cards never overlap vertically. */
+  --card-w: 100%;
+  --row-step: clamp(38px, 9.5vw, 44px);
 
   display: grid;
   grid-template-columns: repeat(13, minmax(0, 1fr));
   grid-template-rows: repeat(6, var(--row-step));
+  gap: 3px;
   justify-content: center;
   align-content: center;
-  width: min(96%, 384px);
-  min-height: calc((var(--row-step) * 5) + 78px);
-  margin: clamp(-76px, -8svh, -40px) auto 0;
+  width: min(100%, 376px);
+  min-height: calc((var(--row-step) * 5) + 72px);
+  margin: 0 auto;
   overflow: visible;
 }
 
 .tarot-fan__slot {
   display: grid;
   justify-items: center;
+  align-items: center;
   min-width: 0;
   grid-row: var(--slot-row);
   grid-column: var(--slot-column);

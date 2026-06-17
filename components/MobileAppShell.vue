@@ -14,7 +14,7 @@
   min-height: 100dvh;
   display: flex;
   justify-content: center;
-  background: #21102f;
+  background: $mu-bg-deep;
 }
 
 .mobile-shell__frame {
@@ -25,7 +25,11 @@
   min-height: 100dvh;
   max-width: $shell-max-width;
   overflow: hidden;
-  background: $mu-purple;
+  background-color: $mu-bg-deep;
+  background-image: url('/images/background.svg');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
 }
 
 @media (min-width: 600px) {
@@ -35,9 +39,9 @@
 
   .mobile-shell__frame {
     min-height: min(860px, calc(100dvh - 48px));
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(216, 185, 95, 0.18);
     border-radius: 24px;
-    box-shadow: 0 24px 80px rgba(13, 4, 21, 0.45);
+    box-shadow: 0 24px 80px rgba(9, 4, 17, 0.65);
   }
 }
 </style>

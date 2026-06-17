@@ -81,7 +81,9 @@ defineEmits<{
   overflow: hidden;
   border-radius: 9px;
   backface-visibility: hidden;
-  box-shadow: 0 12px 24px rgba(24, 8, 35, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(216, 185, 95, 0.45),
+    0 4px 12px rgba(9, 4, 17, 0.55);
 }
 
 .tarot-card__face--front {
