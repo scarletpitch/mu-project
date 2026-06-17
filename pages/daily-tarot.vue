@@ -134,7 +134,7 @@ onBeforeUnmount(() => {
 .daily-tarot h1 {
   margin: 0;
   font-size: clamp(25px, 7vw, 31px);
-  font-weight: 850;
+  font-weight: 350;
   line-height: 1.18;
 }
 
@@ -148,8 +148,8 @@ onBeforeUnmount(() => {
 
 .daily-tarot__credits-label {
   color: $mu-cream;
-  font-size: clamp(21px, 5.6vw, 27px);
-  font-weight: 850;
+  font-size: clamp(13px, 5.6vw, 20px);
+  font-weight: 350;
   line-height: 1;
 }
 
@@ -168,8 +168,8 @@ onBeforeUnmount(() => {
 .daily-tarot__credits-value span {
   min-width: 0;
   padding-left: 18px;
-  font-size: clamp(22px, 5.4vw, 28px);
-  font-weight: 850;
+  font-size: clamp(20px, 5.4vw, 26     px);
+  font-weight: 350;
   line-height: 1;
   text-align: center;
 }
@@ -203,7 +203,7 @@ onBeforeUnmount(() => {
 
 .daily-tarot__action {
   justify-self: center;
-  width: 40%;
+  width: 30%;
   margin-top: clamp(-178px, -22svh, -104px);
 }
 
@@ -213,7 +213,8 @@ onBeforeUnmount(() => {
   gap: 18px;
   margin-top: 14px;
   color: $mu-muted;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 350;
 }
 
 .mu-brand {

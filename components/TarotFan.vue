@@ -103,7 +103,8 @@ function slotStyle(index: number) {
 }
 
 .tarot-fan--gathering .tarot-fan__slot :deep(.tarot-card__face),
-.tarot-fan--shuffling .tarot-fan__slot :deep(.tarot-card__face) {
+.tarot-fan--shuffling .tarot-fan__slot :deep(.tarot-card__face),
+.tarot-fan--dealing .tarot-fan__slot :deep(.tarot-card__face) {
   box-shadow: none;
 }
 
