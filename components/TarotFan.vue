@@ -61,20 +61,16 @@ function slotStyle(index: number) {
 
 <style lang="scss" scoped>
 .tarot-fan {
-  /* --card-w: 100% keeps every card inside its own column cell.
-     --row-step must be >= computed card height (col_width × 184/120)
-     so cards never overlap vertically. */
   --card-w: 100%;
   --row-step: clamp(38px, 9.5vw, 44px);
 
   display: grid;
   grid-template-columns: repeat(13, minmax(0, 1fr));
   grid-template-rows: repeat(6, var(--row-step));
-  gap: 3px;
+  gap: 2px 3px;
   justify-content: center;
   align-content: center;
   width: min(100%, 376px);
-  min-height: calc((var(--row-step) * 5) + 72px);
   margin: 0 auto;
   overflow: visible;
 }

@@ -34,7 +34,14 @@
 
       <!-- ── Tarot Deck Container ──────────────────────── -->
       <div class="deck-container">
-        <div class="deck-container__moon-top">☽</div>
+        <div class="deck-container__moon-top">
+          <span class="deck-container__moon-icon">☽</span>
+        </div>
+
+        <div class="deck-container__inner-ring" aria-hidden="true"></div>
+
+        <div class="deck-container__gem deck-container__gem--l" aria-hidden="true">◆</div>
+        <div class="deck-container__gem deck-container__gem--r" aria-hidden="true">◆</div>
 
         <TarotFan
           :cards="visibleCards"
@@ -44,8 +51,11 @@
           @select="selectCard"
         />
 
-        <div class="deck-container__corner deck-container__corner--tl">✦</div>
-        <div class="deck-container__corner deck-container__corner--tr">✦</div>
+        <div class="deck-container__bottom-orn" aria-hidden="true">
+          <span class="deck-container__bottom-line"></span>
+          <span class="deck-container__bottom-gem">◆</span>
+          <span class="deck-container__bottom-line"></span>
+        </div>
       </div>
 
       <!-- ── CTA Area ───────────────────────────────────── -->
@@ -55,7 +65,7 @@
           class="gold-button"
           @click="goToReading"
         >
-          <span class="gold-button__icon">⊟</span>
+          <img class="gold-button__icon" src="/images/card-button-no-white-with-back.svg" alt="" aria-hidden="true" draggable="false">
           ดูคำทำนาย
         </button>
         <button
@@ -64,7 +74,7 @@
           :disabled="isAnimating"
           @click="shuffleCards"
         >
-          <span class="gold-button__icon">⊟</span>
+          <img class="gold-button__icon" src="/images/card-button-no-white-with-back.svg" alt="" aria-hidden="true" draggable="false">
           {{ isAnimating ? 'กำลังสับไพ่...' : 'เริ่มสับไพ่' }}
         </button>
         <p class="cta-area__helper">✦ แตะเพื่อรับคำทำนายประจำวัน ✦</p>
@@ -351,112 +361,204 @@ $pur-glow:   rgba(125, 40, 214, 0.4);
 // ── Deck Container ────────────────────────────────────────
 .deck-container {
   position: relative;
-  flex: 1;
-  min-height: 260px;
-  max-height: 430px;
-  margin: 0 14px;
+  flex: 0 0 auto;
+  margin: 0 12px;
   background:
     radial-gradient(ellipse 80% 60% at 50% 40%, rgba(40, 10, 80, 0.5) 0%, transparent 70%),
     rgba(6, 2, 14, 0.85);
-  border: 1px solid $gold-brd;
-  border-radius: 24px;
+  border: 1px solid rgba(216, 185, 95, 0.62);
+  border-radius: 16px;
   box-shadow:
-    0 0 0 1px rgba(125, 40, 214, 0.18) inset,
-    0 0 50px $pur-glow,
-    0 12px 40px rgba(0, 0, 0, 0.65);
+    inset 0 0 0 1px rgba(125, 40, 214, 0.28),
+    0 0 36px $pur-glow,
+    0 0 70px rgba(125, 40, 214, 0.2),
+    0 12px 40px rgba(0, 0, 0, 0.7);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 28px 6px 14px;
+  padding: 20px 10px 12px;
   overflow: visible;
 }
 
+.deck-container__inner-ring {
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(216, 185, 95, 0.18);
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+
 .deck-container__moon-top {
   position: absolute;
-  top: -15px;
+  top: -16px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  background: linear-gradient(180deg, #2b1050 0%, #160824 100%);
-  border: 1px solid $gold-brd;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(180deg, #2b1050 0%, #120620 100%);
+  border: 1px solid rgba(216, 185, 95, 0.62);
   border-radius: 50%;
-  color: $gold-2;
-  font-size: 15px;
   box-shadow:
-    0 0 14px rgba(216, 185, 95, 0.35),
-    0 2px 8px rgba(0, 0, 0, 0.6);
+    0 0 16px rgba(216, 185, 95, 0.4),
+    0 0 32px rgba(125, 40, 214, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.7);
 }
 
-.deck-container__corner {
-  position: absolute;
-  color: $gold-1;
-  font-size: 8px;
-  opacity: 0.55;
+.deck-container__moon-icon {
+  color: $gold-2;
+  font-size: 16px;
+  line-height: 1;
+}
 
-  &--tl { top: 10px; left: 14px; }
-  &--tr { top: 10px; right: 14px; }
+.deck-container__gem {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $gold-1;
+  font-size: 9px;
+  opacity: 0.7;
+  z-index: 2;
+
+  &--l { left: -5px; }
+  &--r { right: -5px; }
+}
+
+.deck-container__bottom-orn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.deck-container__bottom-line {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(216, 185, 95, 0.45));
+
+  &:last-child {
+    background: linear-gradient(90deg, rgba(216, 185, 95, 0.45), transparent);
+  }
+}
+
+.deck-container__bottom-gem {
+  color: $gold-1;
+  font-size: 7px;
+  opacity: 0.65;
 }
 
 // ── CTA Area ──────────────────────────────────────────────
 .cta-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 0 20px;
 }
 
 .gold-button {
-  display: flex;
+  // Layout — auto-width pill, not full-width
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  width: 100%;
-  min-height: 54px;
-  border: none;
-  border-radius: 999px;
-  background: linear-gradient(
-    135deg,
-    #b8902e 0%,
-    $gold-2 35%,
-    $gold-3 60%,
-    $gold-2 80%,
-    #c9a03a 100%
-  );
-  color: #180a2e;
-  font-family: Kanit, sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  box-shadow:
-    0 0 28px rgba(216, 185, 95, 0.5),
-    0 4px 16px rgba(0, 0, 0, 0.45);
-  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+  gap: 10px;
+  min-width: 210px;
+  max-width: min(300px, 100%);
+  min-height: 52px;
+  padding: 0 36px;
+  overflow: hidden;
 
+  // Shape
+  border-radius: 999px;
+  border: 1px solid rgba(255, 224, 130, 0.55);
+
+  // Premium top-to-bottom gold gradient
+  // Adjust stop colors here to tune warmth / depth
+  background: linear-gradient(
+    180deg,
+    #F5DC80 0%,    // bright light-gold highlight at top
+    #E8C252 28%,   // warm mid-gold
+    #D4A630 60%,   // deeper rich gold
+    #C29020 100%   // deep base gold
+  );
+
+  // Text
+  color: #2b1204;        // dark warm brown — swap to #1e0e3a for deep-purple
+  font-family: Kanit, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+
+  // Glow + shadow
+  // Tune rgba alpha to increase / decrease glow intensity
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),   // inner-top highlight
+    0 0 22px rgba(220, 168, 48, 0.6),            // warm ambient glow
+    0 0 48px rgba(220, 168, 48, 0.22),           // soft outer bloom
+    0 5px 16px rgba(0, 0, 0, 0.55);             // grounding shadow
+
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms ease,
+    opacity 160ms ease;
+
+  // Top-gloss sheen — creates dimensional shine without looking plastic
+  // Remove this ::before block to flatten the surface
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.06) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  // ── Interaction states ──────────────────────────────────
   &:hover:not(:disabled) {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
     box-shadow:
-      0 0 38px rgba(216, 185, 95, 0.65),
-      0 6px 22px rgba(0, 0, 0, 0.55);
+      inset 0 1px 0 rgba(255, 255, 255, 0.32),
+      0 0 32px rgba(220, 168, 48, 0.75),
+      0 0 64px rgba(220, 168, 48, 0.28),
+      0 8px 22px rgba(0, 0, 0, 0.6);
   }
 
   &:active:not(:disabled) {
-    transform: translateY(1px) scale(0.99);
+    transform: translateY(1px) scale(0.985);
     box-shadow:
-      0 0 18px rgba(216, 185, 95, 0.4),
-      0 2px 8px rgba(0, 0, 0, 0.4);
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 0 14px rgba(220, 168, 48, 0.5),
+      0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(242, 216, 138, 0.85);
+    outline-offset: 4px;
   }
 
   &:disabled {
-    opacity: 0.62;
+    opacity: 0.52;
     cursor: not-allowed;
   }
 }
 
 .gold-button__icon {
-  font-size: 18px;
-  line-height: 1;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: block;
+  object-fit: contain;
 }
 
 .cta-area__helper {

@@ -40,7 +40,7 @@ defineEmits<{
   width: var(--card-w);
   aspect-ratio: 120 / 184;
   padding: 0;
-  border-radius: 9px;
+  border-radius: 4px;
   background: transparent;
   perspective: 700px;
   cursor: default;
@@ -51,7 +51,7 @@ defineEmits<{
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 9px;
+  border-radius: 4px;
   pointer-events: none;
   transform-style: preserve-3d;
   transition: transform 520ms ease;
@@ -79,7 +79,7 @@ defineEmits<{
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-radius: 9px;
+  border-radius: 4px;
   backface-visibility: hidden;
   box-shadow:
     0 0 0 1px rgba(216, 185, 95, 0.45),
